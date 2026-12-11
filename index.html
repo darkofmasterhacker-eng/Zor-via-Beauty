@@ -3,114 +3,114 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Zorévia Beauty - Luxury Beauty Deals</title>
+<title>Zorévia Beauty - Soft & Luxury Beauty Deals</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
-body{background:#000;color:#eee}
+body{background:#FFF8FB;color:#3a2a33}
 a{text-decoration:none;color:inherit}
-.topbar{background:#fff;color:#000;text-align:center;padding:9px;font-size:13px;font-weight:800;letter-spacing:1px}
-header{position:sticky;top:0;background:rgba(0,0,0,.95);backdrop-filter:blur(12px);display:flex;justify-content:space-between;align-items:center;padding:15px 6%;border-bottom:1px solid #222;z-index:99}
-.logo{font-size:30px;font-weight:900;letter-spacing:2px;color:#fff}
-.logo span{color:#fff;font-weight:300}
-nav{display:flex;gap:24px;font-weight:600;font-size:14px;color:#ccc}
-nav a:hover{color:#fff}
-.btn{background:#fff;color:#000;padding:12px 22px;border-radius:30px;font-weight:800;font-size:14px;border:none;cursor:pointer}
-.btn-outline{background:transparent;color:#fff;border:1px solid #555;padding:12px 22px;border-radius:30px;font-weight:700;cursor:pointer}
-.hero{background:linear-gradient(180deg,#111,#000);color:#fff;padding:60px 6%;display:flex;gap:30px;align-items:center;justify-content:space-between;border-bottom:1px solid #222}
-.hero h1{font-size:52px;line-height:1.05}
-.hero h1 i{color:#fff;font-style:italic;font-weight:300}
-.hero p{margin:18px 0;color:#aaa;max-width:520px;line-height:1.7}
-.hero-card{background:#111;border:1px solid #333;color:#fff;padding:24px;border-radius:24px;width:370px;box-shadow:0 20px 50px rgba(255,255,255,.08);text-align:center}
-.hero-card .big{font-size:46px;color:#fff;font-weight:900;margin:8px 0}
-.codebox{background:#000;border:2px dashed #fff;color:#fff;padding:13px;border-radius:12px;font-weight:800;letter-spacing:3px;margin:14px 0}
-.section{padding:50px 6%}
-.section h2{font-size:34px;color:#fff}
-.section h2 span{color:#888}
-.section p.sub{color:#888;margin:8px 0 24px}
+.topbar{background:linear-gradient(90deg,#FF8FAB,#FFC8DD,#CDB4DB,#FFAFCC);color:#5a1a33;text-align:center;padding:9px;font-size:13px;font-weight:800;letter-spacing:.5px}
+header{position:sticky;top:0;background:rgba(255,248,251,.95);backdrop-filter:blur(12px);display:flex;justify-content:space-between;align-items:center;padding:14px 6%;box-shadow:0 4px 20px rgba(255,143,171,.15);z-index:99}
+.logo{font-size:30px;font-weight:900;letter-spacing:1px;color:#2d1a24}
+.logo span{color:#FF5C8A}
+nav{display:flex;gap:22px;font-weight:600;font-size:14px;color:#6d4a5a}
+nav a:hover{color:#FF5C8A}
+.btn{background:linear-gradient(135deg,#FF5C8A,#FF8FAB);color:#fff;padding:12px 22px;border-radius:30px;font-weight:800;font-size:14px;border:none;cursor:pointer;box-shadow:0 8px 20px rgba(255,92,138,.35)}
+.btn-outline{background:#fff;color:#FF5C8A;border:1.5px solid #FFAFCC;padding:12px 22px;border-radius:30px;font-weight:700;cursor:pointer}
+.hero{background:linear-gradient(135deg,#FFF0F5,#FFE5EC,#F3E8FF);color:#2d1a24;padding:55px 6%;display:flex;gap:30px;align-items:center;justify-content:space-between;border-radius:0 0 35px 35px}
+.hero h1{font-size:50px;line-height:1.05}
+.hero h1 i{color:#FF5C8A;font-style:italic}
+.hero p{margin:18px 0;color:#7a5a68;max-width:520px;line-height:1.7}
+.hero-card{background:#fff;border:2px solid #FFD6E0;color:#2d1a24;padding:24px;border-radius:26px;width:370px;box-shadow:0 20px 40px rgba(255,92,138,.18);text-align:center}
+.hero-card .big{font-size:46px;color:#FF5C8A;font-weight:900;margin:8px 0}
+.codebox{background:#FFF0F5;border:2px dashed #FF5C8A;color:#FF5C8A;padding:13px;border-radius:14px;font-weight:800;letter-spacing:3px;margin:14px 0}
+.section{padding:48px 6%}
+.section h2{font-size:34px;color:#2d1a24}
+.section h2 span{color:#FF5C8A}
+.section p.sub{color:#8a6a76;margin:8px 0 24px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
-.card{background:#0d0d0d;border:1px solid #222;border-radius:20px;overflow:hidden;transition:.3s}
-.card:hover{transform:translateY(-6px);border-color:#fff;box-shadow:0 15px 35px rgba(255,255,255,.08)}
-.card img{width:100%;height:190px;object-fit:cover;filter:grayscale(20%) brightness(.95)}
+.card{background:#fff;border:1px solid #FFE0E8;border-radius:22px;overflow:hidden;transition:.3s;box-shadow:0 8px 25px rgba(0,0,0,.04)}
+.card:hover{transform:translateY(-6px);border-color:#FFAFCC;box-shadow:0 15px 35px rgba(255,92,138,.15)}
+.card img{width:100%;height:190px;object-fit:cover}
 .card-body{padding:18px}
-.badge{display:inline-block;background:#fff;color:#000;padding:4px 11px;border-radius:20px;font-size:11px;font-weight:800;letter-spacing:1px}
-.card-body h3{margin:11px 0 6px;font-size:18px;color:#fff}
-.card-body p{color:#999;font-size:14px}
-.price{font-weight:800;color:#fff}
-.price s{color:#666;font-weight:400;margin-left:6px}
-.coupon{background:#0d0d0d;border:1.5px dashed #555;border-radius:16px;padding:18px;display:flex;justify-content:space-between;align-items:center;gap:12px}
-.coupon b{font-size:17px;color:#fff}
-.copybtn{background:#fff;color:#000;border:none;padding:11px 15px;border-radius:10px;cursor:pointer;font-weight:800}
+.badge{display:inline-block;background:#FFE5EC;color:#FF5C8A;padding:5px 12px;border-radius:20px;font-size:11px;font-weight:800;letter-spacing:.5px}
+.card-body h3{margin:11px 0 6px;font-size:18px;color:#2d1a24}
+.card-body p{color:#8a6a76;font-size:14px}
+.price{font-weight:800;color:#2d1a24}
+.price s{color:#aaa;font-weight:400;margin-left:6px}
+.coupon{background:#fff;border:1.8px dashed #FF8FAB;border-radius:16px;padding:18px;display:flex;justify-content:space-between;align-items:center;gap:12px;box-shadow:0 5px 15px rgba(255,143,171,.1)}
+.coupon b{font-size:17px;color:#2d1a24}
+.copybtn{background:#2d1a24;color:#fff;border:none;padding:11px 15px;border-radius:10px;cursor:pointer;font-weight:800}
 .blogs{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
-.blog{background:#0d0d0d;border:1px solid #222;border-radius:20px;overflow:hidden}
+.blog{background:#fff;border:1px solid #FFE0E8;border-radius:22px;overflow:hidden}
 .blog img{width:100%;height:195px;object-fit:cover}
 .blog div{padding:20px}
-.about{background:#0d0d0d;border:1px solid #222;border-radius:28px;padding:42px;display:flex;gap:30px;flex-wrap:wrap;align-items:center}
+.about{background:linear-gradient(135deg,#FF5C8A,#C084FC);border-radius:28px;padding:42px;display:flex;gap:30px;flex-wrap:wrap;align-items:center;color:#fff}
 .about div{flex:1;min-width:280px}
 .about h2{color:#fff}
-footer{background:#000;color:#888;padding:45px 6% 20px;border-top:1px solid #222}
+footer{background:#2d1a24;color:#d8b8c6;padding:45px 6% 20px}
 .foot{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:22px}
 .foot h4{color:#fff;margin-bottom:12px}
 .foot p,.foot li{font-size:14px;line-height:1.9;list-style:none}
-.bottom{text-align:center;border-top:1px solid #222;padding-top:16px;margin-top:28px;font-size:13px;color:#666}
-.white-box{background:#fff;color:#111;padding:26px;border-radius:20px}
+.bottom{text-align:center;border-top:1px solid #4a2c3a;padding-top:16px;margin-top:28px;font-size:13px;color:#b89aa8}
+.pink-box{background:#fff;color:#2d1a24;padding:26px;border-radius:20px}
 @media(max-width:700px){.hero{flex-direction:column;text-align:center}.hero h1{font-size:38px}.hero-card{width:100%}nav{display:none}}
 </style>
 </head>
 <body>
 
-<div class="topbar">BLACK VIP SALE LIVE - UP TO 70% OFF + FREE DELIVERY</div>
+<div class="topbar">💖 SOFT GIRL SALE LIVE - UP TO 70% OFF + FREE DELIVERY 💖</div>
 
 <header>
 <div class="logo">Zorévia <span>Beauty</span></div>
 <nav><a href="#coupons">Coupons</a><a href="#products">Products</a><a href="#blogs">Blogs</a><a href="#about">About Us</a></nav>
-<a href="#coupons" class="btn">Get Coupons</a>
+<a href="#coupons" class="btn">Get Coupons 💗</a>
 </header>
 
 <section class="hero">
 <div>
-<p style="background:#111;border:1px solid #333;display:inline-block;padding:7px 13px;border-radius:20px;font-size:13px;color:#fff">⭐ 4.9 Rated | 12,000+ VIP Customers</p>
-<h1>Luxury Beauty.<br><i>Black Edition.</i></h1>
-<p>Zorévia Beauty brings you verified luxury coupons, skincare, makeup and hair care deals from top official stores. No fake codes. Only real savings.</p>
-<button class="btn" onclick="document.getElementById('coupons').scrollIntoView({behavior:'smooth'})">Explore Coupons</button>
+<p style="background:#fff;border:1px solid #FFD6E0;display:inline-block;padding:7px 13px;border-radius:20px;font-size:13px;color:#FF5C8A;font-weight:700">⭐ 4.9 Rated | 12,000+ Happy Girls</p>
+<h1>Soft Skin.<br><i>Pretty Deals.</i></h1>
+<p>Zorévia Beauty brings you verified cute coupons, skincare, makeup and hair care deals from top official stores. No fake codes. Only real savings.</p>
+<button class="btn" onclick="document.getElementById('coupons').scrollIntoView({behavior:'smooth'})">💖 Explore Coupons</button>
 <button class="btn-outline" style="margin-left:8px" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">Shop Products</button>
 </div>
 <div class="hero-card">
-<p style="color:#aaa;font-weight:800;letter-spacing:2px">TODAY'S VIP DEAL</p>
+<p style="color:#FF5C8A;font-weight:800;letter-spacing:2px">💖 TODAY'S CUTEST DEAL</p>
 <h3 style="font-size:22px;margin-top:8px">Luxe Glow Serum</h3>
 <div class="big">50% OFF</div>
-<p style="color:#aaa">Original $59.99 - Now Only <b style="color:#fff">$29.99</b></p>
+<p style="color:#8a6a76">Original $59.99 - Now Only <b style="color:#2d1a24">$29.99</b></p>
 <div class="codebox">ZOREVIA50</div>
-<button class="btn" style="width:100%" onclick="copyCode('ZOREVIA50')">Copy Code & Shop</button>
-<p style="font-size:12px;color:#777;margin-top:10px">Verified Today • 2,340 People Used It</p>
+<button class="btn" style="width:100%" onclick="copyCode('ZOREVIA50')">Copy Code & Shop 💗</button>
+<p style="font-size:12px;color:#aaa;margin-top:10px">Verified Today • 2,340 Girls Used It</p>
 </div>
 </section>
 
 <section class="section" id="coupons">
-<h2>Hot Coupons - <span>18 Verified Deals</span></h2>
+<h2>💖 Hot Coupons - <span>18 Verified Deals</span></h2>
 <p class="sub">Click copy, go to official store and enjoy your discount.</p>
 <div class="grid" id="couponGrid"></div>
 </section>
 
-<section class="section" id="products" style="background:#080808;border:1px solid #1a1a1a;border-radius:30px;margin:0 3%">
-<h2>Best Selling <span>Products</span></h2>
-<p class="sub">Handpicked luxury beauty products with best deals.</p>
+<section class="section" id="products" style="background:#fff;border:1px solid #FFE0E8;border-radius:30px;margin:0 3%">
+<h2>💄 Best Selling <span>Products</span></h2>
+<p class="sub">Handpicked pretty beauty products with best deals.</p>
 <div class="grid">
-<div class="card"><img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=600"><div class="card-body"><span class="badge">SKINCARE</span><h3>Vitamin C Glow Serum</h3><p>Brightening + Anti Ageing • 30ml</p><p class="price" style="margin-top:8px">$29.99 <s>$59.99</s> <span style="color:#fff">50% OFF</span></p><br><button class="btn" onclick="copyCode('GLOW50')">Get Deal</button></div></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=600"><div class="card-body"><span class="badge">MAKEUP</span><h3>Velvet Matte Lipstick Set</h3><p>6 Shades • Long Lasting</p><p class="price" style="margin-top:8px">$19.99 <s>$39.99</s> <span style="color:#fff">50% OFF</span></p><br><button class="btn" onclick="copyCode('LIPSTICK40')">Get Deal</button></div></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1571781926291-c477ebfd024b?w=600"><div class="card-body"><span class="badge">SKINCARE</span><h3>Hydra Rose Face Cream</h3><p>24H Hydration • All Skin Types</p><p class="price" style="margin-top:8px">$24.99 <s>$49.99</s> <span style="color:#fff">50% OFF</span></p><br><button class="btn" onclick="copyCode('ROSE30')">Get Deal</button></div></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=600"><div class="card-body"><span class="badge">MAKEUP</span><h3>Pro Makeup Brush Kit</h3><p>12 Brushes • Premium Quality</p><p class="price" style="margin-top:8px">$15.99 <s>$32.99</s> <span style="color:#fff">52% OFF</span></p><br><button class="btn" onclick="copyCode('BRUSH52')">Get Deal</button></div></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1583209814683-c023ddc875cc?w=600"><div class="card-body"><span class="badge">HAIR CARE</span><h3>Argan Hair Repair Oil</h3><p>Frizz Control • Shine Boost</p><p class="price" style="margin-top:8px">$18.99 <s>$34.99</s> <span style="color:#fff">45% OFF</span></p><br><button class="btn" onclick="copyCode('HAIR45')">Get Deal</button></div></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1596704017254-9b121068fb31?w=600"><div class="card-body"><span class="badge">PERFUME</span><h3>Zorévia Rose Perfume</h3><p>Long Lasting • 100ml</p><p class="price" style="margin-top:8px">$39.99 <s>$79.99</s> <span style="color:#fff">50% OFF</span></p><br><button class="btn" onclick="copyCode('PERFUME50')">Get Deal</button></div></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=600"><div class="card-body"><span class="badge">SKINCARE</span><h3>Vitamin C Glow Serum</h3><p>Brightening + Anti Ageing • 30ml</p><p class="price" style="margin-top:8px">$29.99 <s>$59.99</s> <span style="color:#FF5C8A">50% OFF</span></p><br><button class="btn" onclick="copyCode('GLOW50')">Get Deal 💗</button></div></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=600"><div class="card-body"><span class="badge">MAKEUP</span><h3>Velvet Matte Lipstick Set</h3><p>6 Shades • Long Lasting</p><p class="price" style="margin-top:8px">$19.99 <s>$39.99</s> <span style="color:#FF5C8A">50% OFF</span></p><br><button class="btn" onclick="copyCode('LIPSTICK40')">Get Deal 💗</button></div></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1571781926291-c477ebfd024b?w=600"><div class="card-body"><span class="badge">SKINCARE</span><h3>Hydra Rose Face Cream</h3><p>24H Hydration • All Skin Types</p><p class="price" style="margin-top:8px">$24.99 <s>$49.99</s> <span style="color:#FF5C8A">50% OFF</span></p><br><button class="btn" onclick="copyCode('ROSE30')">Get Deal 💗</button></div></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=600"><div class="card-body"><span class="badge">MAKEUP</span><h3>Pro Makeup Brush Kit</h3><p>12 Brushes • Premium Quality</p><p class="price" style="margin-top:8px">$15.99 <s>$32.99</s> <span style="color:#FF5C8A">52% OFF</span></p><br><button class="btn" onclick="copyCode('BRUSH52')">Get Deal 💗</button></div></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1583209814683-c023ddc875cc?w=600"><div class="card-body"><span class="badge">HAIR CARE</span><h3>Argan Hair Repair Oil</h3><p>Frizz Control • Shine Boost</p><p class="price" style="margin-top:8px">$18.99 <s>$34.99</s> <span style="color:#FF5C8A">45% OFF</span></p><br><button class="btn" onclick="copyCode('HAIR45')">Get Deal 💗</button></div></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1596704017254-9b121068fb31?w=600"><div class="card-body"><span class="badge">PERFUME</span><h3>Zorévia Rose Perfume</h3><p>Long Lasting • 100ml</p><p class="price" style="margin-top:8px">$39.99 <s>$79.99</s> <span style="color:#FF5C8A">50% OFF</span></p><br><button class="btn" onclick="copyCode('PERFUME50')">Get Deal 💗</button></div></div>
 </div>
 </section>
 
 <section class="section" id="blogs">
-<h2>Beauty <span>Blogs</span></h2>
+<h2>📝 Beauty <span>Blogs</span></h2>
 <p class="sub">Learn, glow and save with our expert guides.</p>
 <div class="blogs">
-<div class="blog"><img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?w=600"><div><span class="badge">SKINCARE GUIDE</span><h3 style="margin:10px 0;color:#fff">Top 7 Skincare Deals You Should Not Miss in 2026</h3><p style="color:#aaa;line-height:1.6">We tested 30 serums and creams. These 7 give you luxury glow without luxury price...</p><br><a href="#" style="color:#fff;font-weight:800">Read More →</a></div></div>
-<div class="blog"><img src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=600"><div><span class="badge">MAKEUP TIPS</span><h3 style="margin:10px 0;color:#fff">How To Get Glass Skin Makeup Look Under $25</h3><p style="color:#aaa;line-height:1.6">No need for expensive products. This simple 5 step routine will change your makeup game...</p><br><a href="#" style="color:#fff;font-weight:800">Read More →</a></div></div>
-<div class="blog"><img src="https://images.unsplash.com/photo-1522337660859-02fbefca4702?w=600"><div><span class="badge">HAIR CARE</span><h3 style="margin:10px 0;color:#fff">Best Hair Oils For Frizz Free Hair This Winter</h3><p style="color:#aaa;line-height:1.6">Winter dryness? These oils are trending in 2026 and actually work for all hair types...</p><br><a href="#" style="color:#fff;font-weight:800">Read More →</a></div></div>
+<div class="blog"><img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?w=600"><div><span class="badge">SKINCARE GUIDE</span><h3 style="margin:10px 0;color:#2d1a24">Top 7 Skincare Deals You Should Not Miss in 2026</h3><p style="color:#8a6a76;line-height:1.6">We tested 30 serums and creams. These 7 give you luxury glow without luxury price...</p><br><a href="#" style="color:#FF5C8A;font-weight:800">Read More →</a></div></div>
+<div class="blog"><img src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=600"><div><span class="badge">MAKEUP TIPS</span><h3 style="margin:10px 0;color:#2d1a24">How To Get Glass Skin Makeup Look Under $25</h3><p style="color:#8a6a76;line-height:1.6">No need for expensive products. This simple 5 step routine will change your makeup game...</p><br><a href="#" style="color:#FF5C8A;font-weight:800">Read More →</a></div></div>
+<div class="blog"><img src="https://images.unsplash.com/photo-1522337660859-02fbefca4702?w=600"><div><span class="badge">HAIR CARE</span><h3 style="margin:10px 0;color:#2d1a24">Best Hair Oils For Frizz Free Hair This Winter</h3><p style="color:#8a6a76;line-height:1.6">Winter dryness? These oils are trending in 2026 and actually work for all hair types...</p><br><a href="#" style="color:#FF5C8A;font-weight:800">Read More →</a></div></div>
 </div>
 </section>
 
@@ -118,14 +118,14 @@ footer{background:#000;color:#888;padding:45px 6% 20px;border-top:1px solid #222
 <div class="about">
 <div>
 <h2>About Zorévia Beauty</h2>
-<p style="margin:15px 0;line-height:1.7;color:#ccc">Zorévia Beauty is Pakistan's fastest growing luxury beauty deals platform. We find verified coupons, sales and offers from official beauty stores and bring them to one place, so you never pay full price again.</p>
-<p style="line-height:1.8;color:#ccc">✔ 100% Verified Coupons<br>✔ Official Store Links Only<br>✔ Updated Daily<br>✔ No Fake Codes, No Spam</p>
+<p style="margin:15px 0;line-height:1.7;color:#fff">Zorévia Beauty is Pakistan's most loved beauty deals platform. We find verified coupons, sales and offers from official beauty stores and bring them to one place, so you never pay full price again.</p>
+<p style="line-height:1.8;color:#fff">✔ 100% Verified Coupons<br>✔ Official Store Links Only<br>✔ Updated Daily<br>✔ No Fake Codes, No Spam</p>
 </div>
-<div class="white-box">
-<h3>Get Deals First</h3>
-<p style="color:#666;margin:10px 0">Join 12,000+ smart shoppers.</p>
-<input id="emailInput" placeholder="Enter your email" style="width:100%;padding:13px;border:1px solid #ddd;border-radius:12px;margin-bottom:10px">
-<button class="btn" style="width:100%;background:#000;color:#fff" onclick="subscribe()">Subscribe For Free</button>
+<div class="pink-box">
+<h3>💌 Get Deals First</h3>
+<p style="color:#8a6a76;margin:10px 0">Join 12,000+ smart shoppers.</p>
+<input id="emailInput" placeholder="Enter your email" style="width:100%;padding:13px;border:1px solid #FFD6E0;border-radius:12px;margin-bottom:10px">
+<button class="btn" style="width:100%" onclick="subscribe()">Subscribe For Free 💖</button>
 <p id="subMsg" style="font-size:13px;margin-top:8px;color:green"></p>
 </div>
 </div>
@@ -147,7 +147,7 @@ const coupons=[
 ];
 const grid=document.getElementById('couponGrid');
 coupons.forEach(c=>{
-  grid.innerHTML+=`<div class="coupon"><div><span class="badge">${c[2]}</span><br><b>${c[0]}</b><br><small style="color:#888">Code: ${c[1]} • Verified</small></div><button class="copybtn" onclick="copyCode('${c[1]}')">Copy</button></div>`;
+  grid.innerHTML+=`<div class="coupon"><div><span class="badge">${c[2]}</span><br><b>${c[0]}</b><br><small style="color:#8a6a76">Code: ${c[1]} • Verified</small></div><button class="copybtn" onclick="copyCode('${c[1]}')">Copy 💗</button></div>`;
 });
 function copyCode(code){navigator.clipboard.writeText(code);alert('Coupon Copied: '+code+' - Ab official store pe use karo!')}
 function subscribe(){let e=document.getElementById('emailInput').value;if(!e.includes('@')){alert('Please enter valid email');return}document.getElementById('subMsg').innerText='Shukriya! Aapko best deals email pe milengi.';document.getElementById('emailInput').value=''}
