@@ -1,4 +1,4 @@
-import { ref, onValue, push, set } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+import { ref, onValue, push, set, update, increment, onDisconnect } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 import { db, SITE_CONFIG } from "./firebase-config.js";
 
 const DEFAULT_COUPONS = [
@@ -25,6 +25,47 @@ let activeStore = "ALL";
 let activeCategory = "ALL";
 let searchQuery = "";
 let appliedDiscountPercent = 0;
+
+// Live Website Traffic & Presence Tracker
+function initTrafficTracker() {
+  try {
+    const todayKey = new Date().toISOString().split("T")[0];
+    const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+    const deviceType = isMobile ? "Mobile" : "Desktop";
+    const referrer = document.referrer ? new URL(document.referrer).hostname : "Direct / Google Search";
+    const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone || "Unknown";
+
+    update(ref(db, "traffic/stats"), {
+      totalViews: increment(1),
+      [`daily_${todayKey}`]: increment(1),
+      [isMobile ? "mobileViews" : "desktopViews"]: increment(1)
+    });
+
+    const sessionId = "vis_" + Date.now() + "_" + Math.floor(Math.random() * 10000);
+    const liveRef = ref(db, `traffic/liveUsers/${sessionId}`);
+    const connectedRef = ref(db, ".info/connected");
+
+    onValue(connectedRef, (snap) => {
+      if (snap.val() === true) {
+        onDisconnect(liveRef).remove();
+        set(liveRef, {
+          device: deviceType,
+          timezone,
+          joinedAt: new Date().toISOString()
+        });
+      }
+    });
+
+    push(ref(db, "traffic/logs"), {
+      device: deviceType,
+      source: referrer,
+      timezone,
+      visitedAt: new Date().toISOString()
+    });
+  } catch (err) {
+    console.error("Traffic sync notice:", err);
+  }
+}
 
 function showToast(msg) {
   const toast = document.getElementById("toastNotification");
@@ -144,7 +185,6 @@ function updateCartUI() {
   document.getElementById("totalText").textContent = `AED ${finalTotal}`;
 }
 
-// Sync Live Coupons & Products from Firebase
 onValue(ref(db, "coupons"), (snapshot) => {
   const data = snapshot.val();
   if (data) {
@@ -163,7 +203,6 @@ onValue(ref(db, "products"), (snapshot) => {
   renderProducts();
 });
 
-// Store & Category Filters
 document.querySelectorAll(".store-filter").forEach((btn) => {
   btn.addEventListener("click", () => {
     document.querySelectorAll(".store-filter").forEach((b) => b.classList.remove("active"));
@@ -189,7 +228,6 @@ document.getElementById("globalSearchBtn").addEventListener("click", () => {
   renderProducts();
 });
 
-// Modal & Checkout Events
 const modal = document.getElementById("checkoutModal");
 document.getElementById("openCartBtn").addEventListener("click", () => {
   updateCartUI();
@@ -217,7 +255,6 @@ document.getElementById("applyCheckoutPromoBtn").addEventListener("click", () =>
   }
 });
 
-// Order Submission -> Firebase + WhatsApp + Gmail
 document.getElementById("orderForm").addEventListener("submit", async (e) => {
   e.preventDefault();
   if (cart.length === 0) {
@@ -264,11 +301,9 @@ document.getElementById("orderForm").addEventListener("submit", async (e) => {
     `Payment: ${orderPayload.paymentMethod}\n` +
     `Status: Pending`;
 
-  // Trigger Gmail Draft/Send
   const mailtoUrl = `mailto:${SITE_CONFIG.clientGmail}?subject=${encodeURIComponent("New UAE Order: " + orderId)}&body=${encodeURIComponent(messageText)}`;
   window.open(mailtoUrl, "_blank");
 
-  // Trigger WhatsApp Direct Message to Client
   const waUrl = `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(messageText)}`;
   window.open(waUrl, "_blank");
 
@@ -278,5 +313,6 @@ document.getElementById("orderForm").addEventListener("submit", async (e) => {
   showToast(`Order ${orderId} confirmed! Sent to WhatsApp & Gmail.`);
 });
 
+initTrafficTracker();
 renderCoupons();
 renderProducts();
