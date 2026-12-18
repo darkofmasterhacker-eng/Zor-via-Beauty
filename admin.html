@@ -27,7 +27,7 @@
           <span class="logo-badge">ZB</span>
           <div>
             <strong>Zorévia Beauty Admin</strong>
-            <small>UAE ORDERS & COUPONS PANEL</small>
+            <small>UAE ORDERS, TRAFFIC & COUPONS</small>
           </div>
         </a>
         <div class="nav-actions">
@@ -38,6 +38,39 @@
     </header>
 
     <main class="container admin-main">
+      <!-- Live Website Traffic Section -->
+      <section class="admin-panel-card">
+        <div class="section-header">
+          <div>
+            <h2>Live Website Traffic Analytics</h2>
+            <p>Real-time visitor monitoring across UAE & global traffic sources</p>
+          </div>
+          <span class="live-indicator">● Real-Time Sync Active</span>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card delivered"><span>🟢 Live Online Visitors</span><strong id="trafficLiveCount">0</strong></div>
+          <div class="stat-card"><span>📅 Today's Visits</span><strong id="trafficTodayCount">0</strong></div>
+          <div class="stat-card revenue"><span>📈 Total Page Views</span><strong id="trafficTotalCount">0</strong></div>
+          <div class="stat-card pending"><span>📱 Mobile / Desktop</span><strong id="trafficDeviceRatio">0 / 0</strong></div>
+        </div>
+
+        <div class="table-responsive">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Time</th>
+                <th>Device</th>
+                <th>Visitor Region / Timezone</th>
+                <th>Traffic Source</th>
+              </tr>
+            </thead>
+            <tbody id="trafficLogsBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Orders Overview Stats -->
       <div class="stats-grid">
         <div class="stat-card"><span>Total Orders</span><strong id="statTotalOrders">0</strong></div>
         <div class="stat-card pending"><span>Pending Orders</span><strong id="statPendingOrders">0</strong></div>
