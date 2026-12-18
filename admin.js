@@ -28,6 +28,41 @@ document.getElementById("logoutBtn").addEventListener("click", () => {
   location.reload();
 });
 
+// Live Online Visitors Count
+onValue(ref(db, "traffic/liveUsers"), (snapshot) => {
+  const data = snapshot.val();
+  const count = data ? Object.keys(data).length : 0;
+  document.getElementById("trafficLiveCount").textContent = count;
+});
+
+// Total & Today's Traffic Stats
+onValue(ref(db, "traffic/stats"), (snapshot) => {
+  const stats = snapshot.val() || {};
+  const todayKey = `daily_${new Date().toISOString().split("T")[0]}`;
+  document.getElementById("trafficTotalCount").textContent = stats.totalViews || 0;
+  document.getElementById("trafficTodayCount").textContent = stats[todayKey] || 0;
+  document.getElementById("trafficDeviceRatio").textContent = `${stats.mobileViews || 0} / ${stats.desktopViews || 0}`;
+});
+
+// Recent Visitor Logs
+onValue(ref(db, "traffic/logs"), (snapshot) => {
+  const data = snapshot.val();
+  const tbody = document.getElementById("trafficLogsBody");
+  if (!data) {
+    tbody.innerHTML = `<tr><td colspan="4">Waiting for live visitors...</td></tr>`;
+    return;
+  }
+  const logs = Object.values(data).reverse().slice(0, 10);
+  tbody.innerHTML = logs.map((log) => `
+    <tr>
+      <td>${new Date(log.visitedAt).toLocaleString()}</td>
+      <td><strong>${log.device}</strong></td>
+      <td>${log.timezone}</td>
+      <td>${log.source}</td>
+    </tr>
+  `).join("");
+});
+
 // Listen to Orders
 onValue(ref(db, "orders"), (snapshot) => {
   const data = snapshot.val();
@@ -91,7 +126,6 @@ document.querySelectorAll(".order-filter-btn").forEach((btn) => {
   });
 });
 
-// Add & Manage Coupons
 document.getElementById("addCouponForm").addEventListener("submit", async (e) => {
   e.preventDefault();
   const payload = {
@@ -120,7 +154,6 @@ onValue(ref(db, "coupons"), (snapshot) => {
   `).join("");
 });
 
-// Add & Manage Products
 document.getElementById("addProductForm").addEventListener("submit", async (e) => {
   e.preventDefault();
   const payload = {
