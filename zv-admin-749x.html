@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Zorévia Secure Vault | Admin Portal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body>
+  <!-- Secure Login Gate -->
+  <div id="loginSection" class="login-wrapper">
+    <div class="login-card">
+      <div class="lock-badge">🔒 RESTRICTED ACCESS</div>
+      <h2>Zorévia Beauty Control Center</h2>
+      <p>Authenticate with your authorized Firebase Admin Gmail & Password.</p>
+      <form id="adminLoginForm">
+        <label>Admin Gmail</label>
+        <input type="email" id="adminEmail" required placeholder="Beautyzorevia@gmail.com" />
+        <label>Security Password</label>
+        <input type="password" id="adminPassword" required placeholder="••••••••••••" />
+        <button type="submit" class="btn-admin full">Unlock Dashboard</button>
+        <p id="loginError" class="error-text"></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Authenticated Admin Dashboard -->
+  <div id="dashboardSection" class="dashboard hidden">
+    <header class="admin-header">
+      <div>
+        <h1>Zorévia Beauty — UAE Operations & Live Monitor</h1>
+        <span id="adminUserLabel" class="muted"></span>
+      </div>
+      <div class="header-actions">
+        <div class="live-pill">
+          <span class="pulse-dot"></span>
+          <span>Live Users on Site: <strong id="liveUsersCount">0</strong></span>
+        </div>
+        <a href="index.html" target="_blank" class="btn-outline">View Live Site</a>
+        <button id="logoutBtn" class="btn-danger">Sign Out</button>
+      </div>
+    </header>
+
+    <main class="admin-container">
+      <!-- KPI Stats -->
+      <section class="stats-grid">
+        <div class="stat-card live">
+          <span>🟢 Live Visitors Now</span>
+          <strong id="statLiveUsers">0</strong>
+        </div>
+        <div class="stat-card">
+          <span>Total Orders</span>
+          <strong id="statTotal">0</strong>
+        </div>
+        <div class="stat-card pending">
+          <span>⏳ Pending Orders</span>
+          <strong id="statPending">0</strong>
+        </div>
+        <div class="stat-card delivered">
+          <span>✅ Delivered Orders</span>
+          <strong id="statDelivered">0</strong>
+        </div>
+        <div class="stat-card">
+          <span>Total Revenue (AED)</span>
+          <strong id="statRevenue">AED 0</strong>
+        </div>
+      </section>
+
+      <!-- Live Active Visitors Panel -->
+      <section class="panel-card">
+        <div class="panel-head">
+          <h2>🟢 Real-Time Visitors Currently on Website</h2>
+          <span class="muted">Updates live as users enter or leave</span>
+        </div>
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>Visitor Session</th>
+                <th>Device</th>
+                <th>Region / Timezone</th>
+                <th>Active Since</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="liveUsersTableBody">
+              <tr><td colspan="5">Waiting for live visitors...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Orders Management (Pending & Delivered) -->
+      <section class="panel-card">
+        <div class="panel-head">
+          <h2>Customer Orders (Pending & Delivered)</h2>
+          <div class="filter-tabs">
+            <button class="tab-btn active" data-status="all">All Orders</button>
+            <button class="tab-btn" data-status="pending">Pending</button>
+            <button class="tab-btn" data-status="delivered">Delivered</button>
+          </div>
+        </div>
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>Customer & UAE Address</th>
+                <th>Product & Coupon</th>
+                <th>Amount (AED)</th>
+                <th>Payment & Ref</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="ordersTableBody">
+              <tr><td colspan="7">Loading orders from Firebase...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Unlimited Shopify Auto-Importer & Manual Deal Adder -->
+      <div class="two-col">
+        <section class="panel-card">
+          <h2>Daily Sync & Unlimited Shopify Store Importer</h2>
+          <p class="muted">Sync today's fresh products from all partner Shopify stores or import unlimited products from any custom Shopify store domain.</p>
+          <button type="button" id="syncAllDailyBtn" class="btn-admin full" style="background:#38bdf8; color:#082f49;">
+            🔄 Run Daily Auto-Sync Across All Stores Now
+          </button>
+          <form id="shopifyImportForm" class="stack-form">
+            <input type="text" id="shopifyDomainInput" placeholder="e.g. theordinary.com or any-shopify-store.com" required />
+            <button type="submit" id="importShopifyBtn" class="btn-admin">Import Unlimited Products from Store</button>
+          </form>
+          <p id="shopifyStatus" class="status-msg"></p>
+        </section>
+
+        <section class="panel-card">
+          <h2>Add Unlimited Manual Coupons / Products</h2>
+          <form id="manualProductForm" class="stack-form">
+            <input type="text" id="pTitle" placeholder="Product Title (e.g. Bioderma Sensibio H2O)" required />
+            <div class="row-2">
+              <input type="text" id="pBrand" placeholder="Brand Name" required />
+              <select id="pSource">
+                <option value="Shopify">Shopify</option>
+                <option value="Noon UAE">Noon UAE</option>
+                <option value="Amazon.ae">Amazon.ae</option>
+                <option value="Sephora ME">Sephora ME</option>
+                <option value="Namshi Beauty">Namshi Beauty</option>
+                <option value="Faces UAE">Faces UAE</option>
+                <option value="Lookfantastic UAE">Lookfantastic UAE</option>
+              </select>
+            </div>
+            <div class="row-3">
+              <input type="number" id="pOrig" placeholder="Original AED" required />
+              <input type="number" id="pSale" placeholder="Sale AED" required />
+              <input type="text" id="pCode" placeholder="Coupon Code" required />
+            </div>
+            <input type="url" id="pImage" placeholder="Product Image URL (https://...)" required />
+            <button type="submit" class="btn-admin">Publish Product to Website</button>
+          </form>
+        </section>
+      </div>
+
+      <!-- Publish SEO Blog -->
+      <section class="panel-card">
+        <h2>Publish New SEO Skincare Blog</h2>
+        <form id="blogForm" class="stack-form">
+          <div class="row-2">
+            <input type="text" id="bTag" placeholder="Category Tag (e.g. Dubai Skincare Tips)" required />
+            <input type="text" id="bTitle" placeholder="SEO Blog Headline" required />
+          </div>
+          <textarea id="bContent" rows="3" placeholder="Write helpful skincare & coupon content for Google SEO..." required></textarea>
+          <button type="submit" class="btn-admin">Publish Blog to Live Website</button>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>
