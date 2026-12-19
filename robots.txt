@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
-Disallow: /admin.html
+Disallow: /zv-admin-749x
+Disallow: /zv-admin-749x.html
 
-Sitemap: https://zoreviabeauty.vercel.app/sitemap.xml
+Sitemap: https://zorevia-beauty.vercel.app/sitemap.xml
