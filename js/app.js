@@ -1,339 +1,173 @@
 import { db } from "./firebase-config.js";
-import {
-  ref,
-  push,
-  set,
-  onValue,
-  onDisconnect,
-  serverTimestamp
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
-import {
-  PARTNER_STORES,
-  MULTI_STORE_DEALS,
-  fetchAllDailyShopifyDeals
-} from "./aggregator.js";
+import { ref, push, set, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
-const CLIENT_WHATSAPP = "923495848006";
-const CLIENT_GMAIL = "Beautyzorevia@gmail.com";
+const WHATSAPP_NUMBER = "923495848006";
+const STORE_EMAIL = "Beautyzorevia@gmail.com";
 
-let shopifyDailyDeals = [];
-let firebaseDeals = [];
-let activeStore = "all";
-let searchQuery = "";
-let visibleLimit = 12;
+const defaultProducts = [
+  { id: "p1", name: "Vitamin C Glow Serum 30ml", price: 89, oldPrice: 139, badge: "36% OFF", img: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=500" },
+  { id: "p2", name: "Hyaluronic Acid Deep Hydration Cream", price: 115, oldPrice: 165, badge: "BESTSELLER", img: "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?w=500" },
+  { id: "p3", name: "Niacinamide 10% + Zinc Pore Minimizer", price: 75, oldPrice: 110, badge: "HOT DEAL", img: "https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?w=500" },
+  { id: "p4", name: "SPF 50+ Invisible UAE Sunscreen", price: 95, oldPrice: 140, badge: "DUBAI FAVORITE", img: "https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?w=500" }
+];
 
-const dealsGrid = document.getElementById("dealsGrid");
-const dealCount = document.getElementById("dealCount");
-const storeFilters = document.getElementById("storeFilters");
-const orderModal = document.getElementById("orderModal");
-const loadMoreBtn = document.getElementById("loadMoreBtn");
+let products = [...defaultProducts];
+let cart = [];
+let discountAmount = 0;
 
-// ==========================================
-// 1. REAL-TIME LIVE VISITOR PRESENCE TRACKER
-// ==========================================
-function initLiveVisitorTracking() {
-  const connectedRef = ref(db, ".info/connected");
-  const sessionId =
-    sessionStorage.getItem("zv_visitor_id") ||
-    "vis_" + Date.now() + "_" + Math.random().toString(36).slice(2, 8);
-  sessionStorage.setItem("zv_visitor_id", sessionId);
-
-  const visitorRef = ref(db, `live_users/${sessionId}`);
-
-  onValue(connectedRef, (snap) => {
-    if (snap.val() === true) {
-      // Remove user automatically when they close tab or disconnect
-      onDisconnect(visitorRef).remove();
-
-      const isMobile = /Mobi|Android|iPhone/i.test(navigator.userAgent);
-      set(visitorRef, {
-        sessionId,
-        device: isMobile ? "Mobile" : "Desktop",
-        timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || "Asia/Dubai",
-        page: window.location.hash || "Home",
-        onlineAt: new Date().toISOString(),
-        timestamp: serverTimestamp()
-      });
-    }
-  });
+function renderProducts() {
+  const container = document.getElementById("products-list");
+  container.innerHTML = products.map(p => `
+    <div class="product-card">
+      <img src="${p.img}" alt="${p.name}" loading="lazy" />
+      <div class="product-info">
+        <span class="badge">${p.badge || "COUPON DEAL"}</span>
+        <h3>${p.name}</h3>
+        <div class="price-row">
+          <span class="price">${p.price} AED</span>
+          <span class="old-price">${p.oldPrice || p.price + 40} AED</span>
+        </div>
+        <button class="btn-add" onclick="addToCart('${p.id}')">Add to Cart</button>
+      </div>
+    </div>
+  `).join("");
 }
 
-// ==========================================
-// 2. TOAST & COUPON COPY
-// ==========================================
-function showToast(msg) {
-  const toast = document.getElementById("toast");
-  toast.textContent = msg;
-  toast.classList.remove("hidden");
-  setTimeout(() => toast.classList.add("hidden"), 3500);
-}
-
-window.copyCoupon = function (code) {
+window.copyCode = (code) => {
   navigator.clipboard.writeText(code);
-  showToast(`Coupon "${code}" copied! Apply at checkout.`);
+  alert(`Coupon "${code}" copied! Checkout par paste karein.`);
 };
 
-// ==========================================
-// 3. STORE FILTERS & UNLIMITED DEALS RENDER
-// ==========================================
-function renderStoreFilters() {
-  storeFilters.innerHTML = PARTNER_STORES.map(
-    (s) =>
-      `<button class="filter-btn ${activeStore === s.id ? "active" : ""}" data-store="${s.id}">${s.name}</button>`
-  ).join("");
+window.addToCart = (id) => {
+  const item = products.find(p => p.id === id);
+  if (!item) return;
+  cart.push(item);
+  document.getElementById("cart-count").innerText = cart.length;
+  alert(`${item.name} cart mein add ho gaya!`);
+};
 
-  storeFilters.querySelectorAll(".filter-btn").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      activeStore = btn.dataset.store;
-      visibleLimit = 12;
-      renderStoreFilters();
-      renderDeals();
-    });
-  });
-}
+window.openCart = () => {
+  updateCartUI();
+  document.getElementById("checkout-modal").classList.add("open");
+};
 
-function getAllCombinedDeals() {
-  return [...firebaseDeals, ...shopifyDailyDeals, ...MULTI_STORE_DEALS];
-}
+window.closeCart = () => {
+  document.getElementById("checkout-modal").classList.remove("open");
+};
 
-function renderDeals() {
-  const combined = getAllCombinedDeals();
-  const filtered = combined.filter((item) => {
-    const matchesStore =
-      activeStore === "all" ||
-      (item.source || "").toLowerCase().includes(activeStore.toLowerCase());
-    const q = searchQuery.toLowerCase();
-    const matchesSearch =
-      !q ||
-      (item.title || "").toLowerCase().includes(q) ||
-      (item.brand || "").toLowerCase().includes(q) ||
-      (item.couponCode || "").toLowerCase().includes(q) ||
-      (item.source || "").toLowerCase().includes(q);
-    return matchesStore && matchesSearch;
-  });
-
-  dealCount.textContent = `${filtered.length} Verified Daily UAE Deals`;
-
-  if (filtered.length === 0) {
-    dealsGrid.innerHTML = `<p class="empty-msg">No coupons matched your filter. Try another store or keyword.</p>`;
-    loadMoreBtn.classList.add("hidden");
+function updateCartUI() {
+  const itemsEl = document.getElementById("cart-items");
+  if (cart.length === 0) {
+    itemsEl.innerHTML = "<p>Aapka cart khaali hai.</p>";
+    document.getElementById("cart-total").innerText = "0";
     return;
   }
-
-  const sliceToShow = filtered.slice(0, visibleLimit);
-  if (filtered.length > visibleLimit) {
-    loadMoreBtn.classList.remove("hidden");
-    loadMoreBtn.textContent = `Load More Deals (${filtered.length - visibleLimit} remaining)`;
-  } else {
-    loadMoreBtn.classList.add("hidden");
-  }
-
-  dealsGrid.innerHTML = sliceToShow
-    .map(
-      (deal) => `
-      <article class="deal-card">
-        <div class="deal-img-wrap">
-          <span class="discount-badge">${deal.discount}</span>
-          <span class="source-badge">${deal.source}</span>
-          <img src="${deal.image}" alt="${deal.title}" loading="lazy" />
-        </div>
-        <div class="deal-body">
-          <span class="deal-brand">${deal.brand} • ${deal.expiry || "Daily UAE Deal"}</span>
-          <h3>${deal.title}</h3>
-          <div class="price-row">
-            <span class="sale-price">AED ${deal.salePrice}</span>
-            <span class="orig-price">AED ${deal.originalPrice}</span>
-          </div>
-          <div class="coupon-box">
-            <span>Code: <strong>${deal.couponCode}</strong></span>
-            <button type="button" onclick="copyCoupon('${deal.couponCode}')" class="btn-mini-copy">Copy</button>
-          </div>
-          <button type="button" class="btn-order" data-id="${deal.id}">
-            Order Deal Now
-          </button>
-        </div>
-      </article>
-    `
-    )
-    .join("");
-
-  dealsGrid.querySelectorAll(".btn-order").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const selected = combined.find((d) => d.id === btn.dataset.id);
-      if (selected) openOrderModal(selected);
-    });
-  });
+  const subtotal = cart.reduce((sum, i) => sum + Number(i.price), 0);
+  const total = Math.max(0, subtotal - discountAmount);
+  itemsEl.innerHTML = cart.map((i, idx) => `<div>• ${i.name} — <strong>${i.price} AED</strong></div>`).join("");
+  document.getElementById("cart-total").innerText = total;
 }
 
-loadMoreBtn.addEventListener("click", () => {
-  visibleLimit += 12;
-  renderDeals();
-});
-
-function openOrderModal(deal) {
-  document.getElementById("orderProductId").value = deal.id;
-  document.getElementById("orderProductName").value = deal.title;
-  document.getElementById("orderCouponUsed").value = deal.couponCode;
-  document.getElementById("orderAmount").value = deal.salePrice;
-  document.getElementById("orderSource").value = deal.source;
-
-  document.getElementById("modalProductTitle").textContent = deal.title;
-  document.getElementById("modalPriceInfo").innerHTML =
-    `Deal Price: <strong>AED ${deal.salePrice}</strong> (Was AED ${deal.originalPrice}) • Coupon: <code>${deal.couponCode}</code>`;
-
-  orderModal.classList.remove("hidden");
-}
-
-document.getElementById("closeModal").addEventListener("click", () => {
-  orderModal.classList.add("hidden");
-});
-
-document.getElementById("paymentMethod").addEventListener("change", (e) => {
-  const bankBox = document.getElementById("bankBoxWrap");
-  if (e.target.value.includes("TD Bank")) {
-    bankBox.style.display = "block";
+window.applyCoupon = () => {
+  const code = document.getElementById("coupon-input").value.trim().toUpperCase();
+  const subtotal = cart.reduce((sum, i) => sum + Number(i.price), 0);
+  if (code === "ZOREVIA20") {
+    discountAmount = Math.round(subtotal * 0.2);
+    alert("ZOREVIA20 applied! 20% discount mil gaya.");
+  } else if (code === "DUBAI50" && subtotal >= 250) {
+    discountAmount = 50;
+    alert("DUBAI50 applied! 50 AED off.");
+  } else if (code === "GLOW10") {
+    discountAmount = Math.round(subtotal * 0.1);
+    alert("GLOW10 applied! 10% off.");
   } else {
-    bankBox.style.display = "none";
+    alert("Invalid coupon code or minimum order not met.");
+    return;
   }
-});
+  updateCartUI();
+};
 
-document.getElementById("searchInput").addEventListener("input", (e) => {
-  searchQuery = e.target.value;
-  visibleLimit = 12;
-  renderDeals();
-});
+window.syncCJProducts = async () => {
+  const btn = document.getElementById("sync-btn");
+  btn.innerText = "Syncing...";
+  try {
+    const res = await fetch("/api/cj-sync");
+    const data = await res.json();
+    if (data.products && data.products.length > 0) {
+      products = data.products;
+      renderProducts();
+      alert("CJ Dropshipping products successfully loaded!");
+    } else {
+      alert(data.message || "CJ API Key Vercel Env mein set nahi hai. Default products show ho rahe hain.");
+    }
+  } catch (e) {
+    alert("CJ Sync endpoint offline. Default trending products show ho rahe hain.");
+  }
+  btn.innerText = "Refresh CJ Products";
+};
 
-document.getElementById("searchBtn").addEventListener("click", renderDeals);
-
-// ==========================================
-// 4. ORDER SUBMISSION -> FIREBASE + GMAIL + WHATSAPP
-// ==========================================
-document.getElementById("orderForm").addEventListener("submit", async (e) => {
+document.getElementById("order-form").addEventListener("submit", async (e) => {
   e.preventDefault();
-  const btn = document.getElementById("submitOrderBtn");
-  btn.disabled = true;
-  btn.textContent = "Saving Order & Sending Alerts...";
+  if (cart.length === 0) return alert("Pehle koi product add karein.");
 
-  const orderData = {
-    orderCode: "ZOR-" + Math.floor(100000 + Math.random() * 900000),
-    productId: document.getElementById("orderProductId").value,
-    productName: document.getElementById("orderProductName").value,
-    couponCode: document.getElementById("orderCouponUsed").value,
-    amountAED: Number(document.getElementById("orderAmount").value),
-    sourceStore: document.getElementById("orderSource").value,
-    customerName: document.getElementById("custName").value.trim(),
-    customerPhone: document.getElementById("custPhone").value.trim(),
-    customerEmail: document.getElementById("custEmail").value.trim(),
-    customerAddress: document.getElementById("custAddress").value.trim(),
-    paymentMethod: document.getElementById("paymentMethod").value,
-    paymentRef: document.getElementById("paymentRef").value.trim() || "Not Provided",
-    status: "pending",
+  const subtotal = cart.reduce((sum, i) => sum + Number(i.price), 0);
+  const total = Math.max(0, subtotal - discountAmount);
+  const order = {
+    customerName: document.getElementById("cust-name").value,
+    phone: document.getElementById("cust-phone").value,
+    email: document.getElementById("cust-email").value,
+    address: document.getElementById("cust-address").value,
+    paymentMethod: document.getElementById("pay-method").value,
+    couponUsed: document.getElementById("coupon-input").value.toUpperCase() || "None",
+    items: cart.map(i => i.name).join(", "),
+    totalAED: total,
+    status: "Pending",
     createdAt: new Date().toISOString()
   };
 
   try {
-    // A. Save to Firebase Admin Panel (Orders -> Pending)
     const newOrderRef = push(ref(db, "orders"));
-    await set(newOrderRef, orderData);
+    await set(newOrderRef, order);
 
-    // B. Send Instant Email to Beautyzorevia@gmail.com
-    try {
-      await fetch(`https://formsubmit.co/ajax/${CLIENT_GMAIL}`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json"
-        },
-        body: JSON.stringify({
-          _subject: `New Zorévia Beauty UAE Order: ${orderData.orderCode} (AED ${orderData.amountAED})`,
-          _template: "table",
-          _captcha: "false",
-          Order_ID: orderData.orderCode,
-          Status: "PENDING",
-          Product: orderData.productName,
-          Source_Store: orderData.sourceStore,
-          Coupon_Code: orderData.couponCode,
-          Total_Amount: `AED ${orderData.amountAED}`,
-          Customer_Name: orderData.customerName,
-          Customer_WhatsApp: orderData.customerPhone,
-          Customer_Email: orderData.customerEmail,
-          UAE_Delivery_Address: orderData.customerAddress,
-          Payment_Method: orderData.paymentMethod,
-          Bank_Transfer_Ref: orderData.paymentRef
-        })
-      });
-    } catch (mailErr) {
-      console.warn("Email relay fallback:", mailErr);
-    }
+    // WhatsApp notification
+    const waText = encodeURIComponent(
+      `*New Order - Zorévia Beauty UAE*\n` +
+      `Order ID: ${newOrderRef.key}\n` +
+      `Name: ${order.customerName}\n` +
+      `Phone: ${order.phone}\n` +
+      `Email: ${order.email}\n` +
+      `Address: ${order.address}\n` +
+      `Items: ${order.items}\n` +
+      `Coupon: ${order.couponUsed}\n` +
+      `Payment: ${order.paymentMethod}\n` +
+      `Total: ${order.totalAED} AED`
+    );
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${waText}`, "_blank");
 
-    // C. Send Instant WhatsApp Message to 03495848006
-    const waText =
-      `*NEW ZORÉVIA BEAUTY UAE ORDER* ✨%0A` +
-      `*Order ID:* ${orderData.orderCode}%0A` +
-      `*Status:* PENDING%0A` +
-      `*Product:* ${orderData.productName}%0A` +
-      `*Store:* ${orderData.sourceStore}%0A` +
-      `*Coupon:* ${orderData.couponCode}%0A` +
-      `*Amount:* AED ${orderData.amountAED}%0A` +
-      `*Customer:* ${orderData.customerName}%0A` +
-      `*Phone:* ${orderData.customerPhone}%0A` +
-      `*Address:* ${orderData.customerAddress}%0A` +
-      `*Payment:* ${orderData.paymentMethod}%0A` +
-      `*Bank Ref:* ${orderData.paymentRef}`;
+    // Gmail mailto fallback
+    const mailSub = encodeURIComponent(`New Order #${newOrderRef.key} - Zorévia Beauty`);
+    const mailBody = waText;
+    window.location.href = `mailto:${STORE_EMAIL}?subject=${mailSub}&body=${mailBody}`;
 
-    orderModal.classList.add("hidden");
-    document.getElementById("orderForm").reset();
-    showToast(`Order ${orderData.orderCode} saved! Opening WhatsApp alert...`);
-
-    setTimeout(() => {
-      window.open(`https://wa.me/${CLIENT_WHATSAPP}?text=${waText}`, "_blank");
-    }, 600);
+    alert("Order placed! Admin panel, WhatsApp & Gmail par bhej diya gaya hai.");
+    cart = [];
+    discountAmount = 0;
+    document.getElementById("cart-count").innerText = "0";
+    closeCart();
   } catch (err) {
-    showToast("Error placing order: " + err.message);
-  } finally {
-    btn.disabled = false;
-    btn.textContent = "Place Order & Notify via WhatsApp & Gmail";
+    console.error(err);
+    alert("Firebase error: " + err.message);
   }
 });
 
-// ==========================================
-// 5. UNLIMITED FIREBASE PRODUCTS & BLOGS LISTENER
-// ==========================================
-onValue(ref(db, "products"), (snapshot) => {
-  const data = snapshot.val();
-  firebaseDeals = data
-    ? Object.entries(data).map(([key, val]) => ({ id: key, ...val })).reverse()
-    : [];
-  renderDeals();
+// Listen for admin-added products from Firebase
+onValue(ref(db, "products"), (snap) => {
+  const data = snap.val();
+  if (data) {
+    const fbProducts = Object.entries(data).map(([id, val]) => ({ id, ...val }));
+    products = [...fbProducts, ...defaultProducts];
+    renderProducts();
+  }
 });
 
-onValue(ref(db, "blogs"), (snapshot) => {
-  const data = snapshot.val();
-  if (!data) return;
-  const blogsGrid = document.getElementById("blogsGrid");
-  document.querySelectorAll(".dynamic-blog").forEach((el) => el.remove());
-
-  const customBlogs = Object.values(data)
-    .reverse()
-    .map(
-      (b) => `
-      <article class="blog-card dynamic-blog">
-        <span class="blog-tag">${b.tag}</span>
-        <h3>${b.title}</h3>
-        <p>${b.content}</p>
-        <span class="blog-meta">By Zorévia Beauty UAE • Verified Post</span>
-      </article>
-    `
-    )
-    .join("");
-  blogsGrid.insertAdjacentHTML("afterbegin", customBlogs);
-});
-
-// Boot Sequence
-initLiveVisitorTracking();
-renderStoreFilters();
-renderDeals();
-fetchAllDailyShopifyDeals().then((dailyItems) => {
-  shopifyDailyDeals = dailyItems;
-  renderDeals();
-});
+renderProducts();
