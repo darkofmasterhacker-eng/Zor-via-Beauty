@@ -1,246 +1,165 @@
 <!DOCTYPE html>
-<html lang="en-AE">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="google-site-verification" content="YxRABlQoZao6JrgnXv9ljsn0JvztwXosMgKgyZcssGs" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Zorévia Beauty UAE | Verified Skincare Promo Codes, Coupons & Dubai Deals</title>
-  <meta name="description" content="Zorévia Beauty is UAE's #1 verified skincare coupon & beauty deals platform in Dubai & Abu Dhabi. Daily new skincare deals across Shopify, Noon, Amazon.ae, Sephora ME & more." />
-  <meta name="keywords" content="Zorevia Beauty, UAE skincare coupons, Dubai beauty promo codes, Noon skincare discount, Sephora UAE coupon, Amazon ae skincare deals, NOVA LATITUDE INC" />
-  <meta name="geo.region" content="AE-DU" />
-  <meta name="geo.placename" content="Dubai" />
+  <title>Zorévia Beauty UAE | Skincare Deals, Coupons & Promo Codes Dubai</title>
+  <meta name="description" content="Get verified UAE skincare coupons, Dubai beauty promo codes, and luxury skincare deals at Zorévia Beauty. Fast delivery across Dubai, Abu Dhabi & Sharjah." />
+  <meta name="keywords" content="Zorevia Beauty, skincare UAE, Dubai beauty coupons, UAE promo codes, skincare deals Dubai, beauty discounts UAE, serum offers Dubai, NOVA LATITUDE INC" />
   <meta name="robots" content="index, follow" />
-  <link rel="canonical" href="https://zorevia-beauty.vercel.app/" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css" />
-
+  <meta property="og:title" content="Zorévia Beauty UAE - Official Skincare Coupons & Store" />
+  <meta property="og:description" content="Save up to 50% on trending skincare in UAE with verified Zorévia Beauty coupon codes." />
+  <meta property="og:type" content="website" />
+  <link rel="stylesheet" href="style.css" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "WebSite",
+    "@type": "Store",
     "name": "Zorévia Beauty",
-    "alternateName": "Skincare Zorévia Beauty UAE",
-    "url": "https://zorevia-beauty.vercel.app/",
-    "description": "Official UAE Skincare Coupons, Daily Beauty Deals & Verified Promo Codes operated by NOVA LATITUDE INC.",
-    "areaServed": {
-      "@type": "Country",
-      "name": "United Arab Emirates"
-    }
+    "description": "UAE Skincare & Beauty Coupon Platform operated by NOVA LATITUDE INC.",
+    "email": "Beautyzorevia@gmail.com",
+    "telephone": "+923495848006",
+    "areaServed": "United Arab Emirates",
+    "currenciesAccepted": "AED"
   }
   </script>
 </head>
 <body>
   <div class="top-bar">
-    <span>🇦🇪 Daily Fresh UAE Skincare Deals & Verified Promo Codes — Fast Delivery Across Dubai, Abu Dhabi & Sharjah</span>
-    <a href="https://wa.me/923495848006" target="_blank" rel="noopener">WhatsApp Support: +92 349 5848006</a>
+    🇦🇪 Free Delivery across Dubai & UAE on orders above 199 AED | Use Code <span>ZOREVIA20</span> for 20% OFF!
   </div>
 
-  <header class="navbar">
-    <div class="container nav-inner">
-      <a href="#home" class="brand">
-        <span class="brand-badge">SKINCARE</span>
-        <span class="brand-name">Zorévia <strong>Beauty</strong></span>
-      </a>
-      <nav class="nav-links">
-        <a href="#coupons">Daily Deals</a>
-        <a href="#stores">Partner Stores</a>
-        <a href="#blogs">Skincare Blogs</a>
-        <a href="#about">About & Bank</a>
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="logo">Zorévia Beauty <small>UAE Coupons & Skincare</small></a>
+      <nav>
+        <a href="index.html">Deals & Store</a>
+        <a href="blog.html">Skincare Blog</a>
+        <a href="about.html">About Us</a>
+        <a href="admin.html">Admin</a>
       </nav>
-      <a href="#coupons" class="btn-primary">Claim Today's Deals</a>
+      <button class="btn-cart" onclick="openCart()">🛒 Cart (<span id="cart-count">0</span>)</button>
     </div>
   </header>
 
-  <section id="home" class="hero">
-    <div class="container hero-grid">
-      <div class="hero-content">
-        <span class="pill">✨ Updated Daily • 100% Verified UAE Beauty Coupons</span>
-        <h1>Luxury Skincare at <span>Unbeatable UAE Coupon</span> Prices</h1>
-        <p>
-          Fresh deals auto-synced daily from <strong>Shopify, Noon UAE, Amazon.ae, Sephora ME, Namshi, Faces & Lookfantastic</strong>. Copy verified promo codes or order directly in AED.
-        </p>
-        <div class="search-box">
-          <input type="text" id="searchInput" placeholder="Search serums, sunscreen, CeraVe, The Ordinary, coupon codes..." />
-          <button id="searchBtn" class="btn-primary">Find Deals</button>
-        </div>
-        <div class="trust-row">
-          <div><strong>Daily</strong><span>Auto-Synced Deals</span></div>
-          <div><strong>AED</strong><span>UAE Pricing</span></div>
-          <div><strong>24/7</strong><span>WhatsApp & Email Alerts</span></div>
-        </div>
-      </div>
-      <div class="hero-card">
-        <div class="coupon-featured">
-          <span class="tag">HOT UAE EXCLUSIVE</span>
-          <h3>FLAT 35% OFF SITEWIDE</h3>
-          <p>Applicable on all dermatological serums & K-Beauty combos across Dubai & UAE.</p>
-          <div class="code-strip">
-            <code id="featuredCode">ZOREVIA35</code>
-            <button onclick="copyCoupon('ZOREVIA35')" class="btn-copy">Copy Code</button>
-          </div>
-          <small>Operated by NOVA LATITUDE INC. • Verified Today</small>
-        </div>
-      </div>
+  <section class="hero">
+    <h1>Luxury Skincare & Verified UAE Coupon Codes</h1>
+    <p>Discover trending beauty products and exclusive promo codes across Dubai, Abu Dhabi, and Sharjah. Verified daily by Zorévia Beauty.</p>
+    <div class="coupon-banner">
+      <code>ZOREVIA20</code>
+      <button class="copy-btn" onclick="copyCode('ZOREVIA20')">Copy 20% OFF</button>
     </div>
   </section>
 
-  <section id="stores" class="stores-bar">
-    <div class="container">
-      <p class="stores-label">Auto-Synced Daily Deals From 7+ Beauty & Shopify Platforms:</p>
-      <div id="storeFilters" class="filter-pills"></div>
-    </div>
-  </section>
-
-  <main id="coupons" class="container section">
-    <div class="section-header">
-      <div>
-        <h2>Today's Verified Skincare Coupons & Daily Drops</h2>
-        <p>Copy your promo code or click <strong>Order Deal Now</strong> for instant confirmation.</p>
+  <main class="container">
+    <h2 class="section-title">🔥 Trending UAE Coupon Codes</h2>
+    <div class="coupons-grid" id="coupons-list">
+      <div class="coupon-card">
+        <div>
+          <h3>ZOREVIA20</h3>
+          <p>20% Off sitewide on all Skincare</p>
+        </div>
+        <button class="copy-btn" onclick="copyCode('ZOREVIA20')">Copy</button>
       </div>
-      <span id="dealCount" class="count-badge">Syncing daily deals...</span>
+      <div class="coupon-card">
+        <div>
+          <h3>DUBAI50</h3>
+          <p>50 AED Off on orders above 250 AED</p>
+        </div>
+        <button class="copy-btn" onclick="copyCode('DUBAI50')">Copy</button>
+      </div>
+      <div class="coupon-card">
+        <div>
+          <h3>GLOW10</h3>
+          <p>Extra 10% Off on Serums & Creams</p>
+        </div>
+        <button class="copy-btn" onclick="copyCode('GLOW10')">Copy</button>
+      </div>
     </div>
 
-    <div id="dealsGrid" class="deals-grid"></div>
-
-    <div class="load-more-wrap">
-      <button id="loadMoreBtn" class="btn-primary hidden">Load More Skincare Deals</button>
+    <h2 class="section-title">
+      <span>✨ Featured Skincare Products</span>
+      <button class="copy-btn" id="sync-btn" onclick="syncCJProducts()">Refresh CJ Products</button>
+    </h2>
+    <div class="products-grid" id="products-list">
+      <p>Loading trending skincare deals...</p>
     </div>
   </main>
 
-  <section id="blogs" class="section bg-soft">
-    <div class="container">
-      <div class="section-header">
-        <div>
-          <h2>UAE Skincare Guides & Coupon Tips</h2>
-          <p>Expert dermatology routines tailored for Dubai's climate & smart beauty savings.</p>
-        </div>
-      </div>
-      <div id="blogsGrid" class="blogs-grid">
-        <article class="blog-card">
-          <span class="blog-tag">Dubai Climate Guide</span>
-          <h3>Best SPF 50+ Sunscreens in UAE That Leave Zero White Cast</h3>
-          <p>Living in Dubai and Abu Dhabi requires broad-spectrum UVA/UVB protection. Discover how to stack Zorévia Beauty promo codes on Eucerin and La Roche-Posay sun gels.</p>
-          <span class="blog-meta">By Zorévia Editorial • 4 Min Read</span>
-        </article>
-        <article class="blog-card">
-          <span class="blog-tag">Smart Savings</span>
-          <h3>How to Stack Shopify & Noon UAE Skincare Coupons for 40% Off</h3>
-          <p>Learn how our multi-store aggregator scans verified Shopify skincare brands and UAE marketplaces daily to bring you authentic products below retail AED prices.</p>
-          <span class="blog-meta">By Zorévia Savings Team • 3 Min Read</span>
-        </article>
-        <article class="blog-card">
-          <span class="blog-tag">Ingredient Spotlight</span>
-          <h3>Niacinamide vs. Hyaluronic Acid: Which Serum Suits Humid Weather?</h3>
-          <p>Balance excess sebum in UAE summers while keeping your skin barrier hydrated. Compare top dermatologist-approved serums available at discounted coupon rates.</p>
-          <span class="blog-meta">By Skincare Specialists • 5 Min Read</span>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section id="about" class="container section">
-    <div class="about-box">
-      <div class="about-text">
-        <span class="pill">About Zorévia Beauty</span>
-        <h2>Trusted UAE Beauty Coupon & Skincare Aggregator</h2>
-        <p>
-          <strong>Zorévia Beauty (Skincare Zorévia Beauty)</strong> is a premier digital coupon and curated skincare commerce platform serving customers across the United Arab Emirates. Operated under <strong>NOVA LATITUDE INC.</strong>, our mission is to make authentic global and K-Beauty skincare accessible in Dubai, Abu Dhabi, Sharjah, and across all Emirates at verified discount prices.
-        </p>
-        <p>
-          Every coupon code and product deal listed on Zorévia Beauty is synchronized daily from authorized Shopify beauty stores and leading regional retailers, ensuring 100% genuine formulations and transparent AED pricing.
-        </p>
-      </div>
-      <div class="bank-card">
-        <h3>Official Corporate & Bank Details</h3>
-        <ul>
-          <li><span>Company Name:</span> <strong>NOVA LATITUDE INC.</strong></li>
-          <li><span>Bank Name:</span> <strong>TD Bank</strong></li>
-          <li><span>Account Number:</span> <strong>00245250257</strong></li>
-          <li><span>Official Email:</span> <strong>Beautyzorevia@gmail.com</strong></li>
-          <li><span>WhatsApp Desk:</span> <strong>+92 349 5848006</strong></li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <footer class="footer">
-    <div class="container footer-grid">
-      <div>
-        <h3>Zorévia Beauty</h3>
-        <p>UAE's Verified Skincare Coupon & Daily Deals Hub. Powered by NOVA LATITUDE INC.</p>
-      </div>
-      <div>
-        <h4>Quick Links</h4>
-        <a href="#coupons">Skincare Coupons</a>
-        <a href="#stores">Partner Stores</a>
-        <a href="#blogs">Beauty Blog</a>
-        <a href="#about">About & Bank Account</a>
-      </div>
-      <div>
-        <h4>Customer & Merchant Support</h4>
-        <p>Email: Beautyzorevia@gmail.com</p>
-        <p>WhatsApp: 03495848006</p>
-        <p>Bank: TD Bank (Acc: 00245250257)</p>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <p>© 2026 Zorévia Beauty — NOVA LATITUDE INC. All Rights Reserved. Serving UAE & GCC.</p>
-    </div>
-  </footer>
-
-  <!-- Order & Coupon Checkout Modal -->
-  <div id="orderModal" class="modal hidden">
+  <!-- Checkout / Cart Modal -->
+  <div class="modal" id="checkout-modal">
     <div class="modal-content">
-      <button id="closeModal" class="close-btn">&times;</button>
-      <span class="pill">UAE Express Deal Order</span>
-      <h3 id="modalProductTitle">Product Name</h3>
-      <p id="modalPriceInfo" class="modal-price"></p>
+      <h2 style="margin-bottom: 12px;">Your Order & Checkout (UAE)</h2>
+      <div id="cart-items" style="margin-bottom: 12px; font-size: 14px;"></div>
 
-      <form id="orderForm">
-        <input type="hidden" id="orderProductId" />
-        <input type="hidden" id="orderProductName" />
-        <input type="hidden" id="orderCouponUsed" />
-        <input type="hidden" id="orderAmount" />
-        <input type="hidden" id="orderSource" />
+      <div style="display:flex; gap:8px; margin-bottom:12px;">
+        <input type="text" id="coupon-input" placeholder="Enter coupon (e.g. ZOREVIA20)" style="flex:1; padding:8px; border:1px solid #ddd; border-radius:6px;" />
+        <button class="copy-btn" onclick="applyCoupon()">Apply</button>
+      </div>
+      <p style="font-weight:700; margin-bottom:12px;">Total: <span id="cart-total">0</span> AED</p>
 
-        <label>Full Name *</label>
-        <input type="text" id="custName" required placeholder="e.g. Ayesha Al Mansoori" />
-
-        <label>UAE Mobile / WhatsApp Number *</label>
-        <input type="tel" id="custPhone" required placeholder="e.g. +971 50 123 4567" />
-
-        <label>Customer Email *</label>
-        <input type="email" id="custEmail" required placeholder="e.g. customer@email.com" />
-
-        <label>Emirate / City & Delivery Address *</label>
-        <input type="text" id="custAddress" required placeholder="Dubai Marina, Tower 4, Apt 1202" />
-
-        <label>Payment Method *</label>
-        <select id="paymentMethod" required>
-          <option value="Bank Transfer (TD Bank - NOVA LATITUDE INC.)">Bank Transfer (TD Bank - NOVA LATITUDE INC.)</option>
-          <option value="Cash on Delivery (UAE)">Cash on Delivery (UAE)</option>
-        </select>
-
-        <div id="bankBoxWrap" class="bank-mini-info">
-          <strong>Official Bank Account for Transfer:</strong><br />
-          Bank Name: <b>TD Bank</b><br />
-          Account Title: <b>NOVA LATITUDE INC.</b><br />
-          Account Number: <b>00245250257</b>
-          <label style="margin-top:8px;">Transfer Reference / Receipt ID (Optional)</label>
-          <input type="text" id="paymentRef" placeholder="Enter Bank Transfer Ref # if paid" />
+      <form id="order-form">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" id="cust-name" required placeholder="e.g. Ayesha Khan" />
         </div>
-
-        <button type="submit" id="submitOrderBtn" class="btn-primary full-width">
-          Place Order & Notify via WhatsApp & Gmail
-        </button>
+        <div class="form-group">
+          <label>WhatsApp / Mobile Number (UAE)</label>
+          <input type="text" id="cust-phone" required placeholder="+971 50 123 4567" />
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="cust-email" required placeholder="customer@email.com" />
+        </div>
+        <div class="form-group">
+          <label>Emirate & Delivery Address</label>
+          <textarea id="cust-address" required placeholder="Dubai Marina, Building 4, Apt 202"></textarea>
+        </div>
+        <div class="form-group">
+          <label>Payment Method</label>
+          <select id="pay-method">
+            <option value="Bank Transfer (TD Bank)">Bank Transfer (TD Bank - NOVA LATITUDE INC.)</option>
+            <option value="Cash on Delivery (UAE)">Cash on Delivery (UAE)</option>
+          </select>
+        </div>
+        <div class="bank-box">
+          <strong>Bank Transfer Details:</strong><br/>
+          Bank: <strong>TD Bank</strong><br/>
+          Account Name: <strong>NOVA LATITUDE INC.</strong><br/>
+          Account Number: <strong>00245250257</strong><br/>
+          Support: <strong>Beautyzorevia@gmail.com</strong>
+        </div>
+        <div style="display:flex; gap:10px;">
+          <button type="submit" class="btn-add" style="background:var(--primary);">Place Order & Send on WhatsApp</button>
+          <button type="button" class="btn-add" style="background:#6b7280;" onclick="closeCart()">Close</button>
+        </div>
       </form>
     </div>
   </div>
 
-  <div id="toast" class="toast hidden"></div>
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <h4>Zorévia Beauty</h4>
+        <p>Operated by <strong>NOVA LATITUDE INC.</strong><br/>Serving skincare lovers across Dubai, Abu Dhabi, Sharjah & all UAE.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <a href="index.html">Coupon Store</a>
+        <a href="about.html">About Us</a>
+        <a href="blog.html">Skincare Blog</a>
+        <a href="admin.html">Admin Panel</a>
+      </div>
+      <div>
+        <h4>Contact & Banking</h4>
+        <p>WhatsApp: <a href="https://wa.me/923495848006" target="_blank" style="display:inline;">03495848006</a></p>
+        <p>Gmail: <a href="mailto:Beautyzorevia@gmail.com" style="display:inline;">Beautyzorevia@gmail.com</a></p>
+        <p>TD Bank | NOVA LATITUDE INC.<br/>A/C: 00245250257</p>
+      </div>
+    </div>
+  </footer>
 
-  <script type="module" src="js/app.js"></script>
+  <script type="module" src="app.js"></script>
 </body>
 </html>
